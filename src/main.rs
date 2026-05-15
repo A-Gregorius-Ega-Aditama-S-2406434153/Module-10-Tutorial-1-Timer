@@ -76,7 +76,17 @@ fn main() {
         TimerFuture::new(Duration::new(2, 0)).await;
         println!("Ega's Computer: done!");
     });
+    spawner.spawn(async {
+        println!("Ega's Computer: howdy2!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Ega's Computer: done2!");
+    });
+    spawner.spawn(async {
+        println!("Ega's Computer: howdy3!");
+        TimerFuture::new(Duration::new(2, 0)).await;
+        println!("Ega's Computer: done3!");
+    });
     println!("Ega's Computer: hey hey!");
-    drop(spawner);
+    // drop(spawner);
     executor.run();
 }
