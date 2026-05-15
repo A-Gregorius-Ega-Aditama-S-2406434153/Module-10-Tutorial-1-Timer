@@ -1,10 +1,10 @@
 use futures::{
     future::{BoxFuture, FutureExt},
-    task::{waker_ref, ArcWake},
+    task::{ArcWake, waker_ref},
 };
 use std::{
     future::Future,
-    sync::mpsc::{sync_channel, Receiver, SyncSender},
+    sync::mpsc::{Receiver, SyncSender, sync_channel},
     sync::{Arc, Mutex},
     task::Context,
     time::Duration,
@@ -38,7 +38,9 @@ impl Spawner {
             future: Mutex::new(Some(future)),
             task_sender: self.task_sender.clone(),
         });
-        self.task_sender.try_send(task).expect("too many tasks queued");
+        self.task_sender
+            .try_send(task)
+            .expect("too many tasks queued");
     }
 }
 
@@ -70,10 +72,11 @@ impl Executor {
 fn main() {
     let (executor, spawner) = new_executor_and_spawner();
     spawner.spawn(async {
-        println!("Ega's Komputer: howdy!");
+        println!("Ega's Computer: howdy!");
         TimerFuture::new(Duration::new(2, 0)).await;
-        println!("Ega's Komputer: done!");
+        println!("Ega's Computer: done!");
     });
+    println!("Ega's Computer: hey hey!");
     drop(spawner);
     executor.run();
 }
